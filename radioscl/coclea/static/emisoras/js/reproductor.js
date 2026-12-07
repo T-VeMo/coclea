@@ -28,6 +28,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
             webamp.renderWhenReady(document.getElementById("winamp-container")).then(() => {
 
+                const UltimaRadio = localStorage.getItem("UltimaRadio");
+                const indice= tracks.findIndex(t => t.url === UltimaRadio);
+                if (indice >= 0) {
+                    webamp.setCurrentTrack(indice);
+                }
+
+                webamp.onTrackDidChange(track => {
+                    if (track) {
+                        localStorage.setItem("UltimaRadio", track.url);
+                    }
+                });
+
                 // Agrega los listeners a los botones para cambiar skins
                 document.querySelectorAll('#skin-buttons button').forEach(button => {
                     button.addEventListener('click', () => {
