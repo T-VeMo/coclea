@@ -26,6 +26,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             });
 
+            window.webampInstancia = webamp;
+
             webamp.renderWhenReady(document.getElementById("winamp-container")).then(() => {
 
                 const ultimaRadio = localStorage.getItem("ultimaRadio");

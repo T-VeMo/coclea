@@ -2,6 +2,10 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from .models import EstacionRadio, MensajeMuro
 from django.core.cache import cache
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+import time
+
 
 ESPERA_SEGUNDOS = 10
 
@@ -70,3 +74,37 @@ def obtener_mensajes(request):
     ]
     return JsonResponse(data, safe=False)
 
+
+# --- Oyentes en vivo ---
+
+OYENTES_CLAVE ="oyentes"
+OYENTES_VENCE = 70
+MAX_POR_IP = 5
+
+def contar_oyentes(oyentes):
+    escuchando = sum(1 for _, _, sonando in oyentes.values() if sonando)
+    return {"conectados": len(oyentes), "escuchando": escuchando}
+
+@csrf_exempt
+@require_POST
+def latido(request):
+    visitante = request.POST.get("id", "")[:40]
+    if not visitante:
+        return JsonResponse({"error": "Falta id"}, status=400)
+
+    ip = obtener_ip(request)
+    clave = f"{ip}:{visitante}"
+    ahora = time.time()
+
+    oyentes = cache.get(OYENTES_CLAVE, {})
+    oyentes = {k: v for k, v in oyentes.items() if ahora - v[0] < OYENTES_VENCE}
+
+    if request.POST.get("salir") == "1":
+        oyentes.pop(clave, None)
+    else:
+        misma_ip = sum(1 for _, ip_v, _ in oyentes.values() if ip_v == ip)
+        if clave in oyentes or misma_ip < MAX_POR_IP:
+            oyentes[clave] = (ahora, ip, request.POST.get("escuchando") == "1")
+
+    cache.set(OYENTES_CLAVE, oyentes, OYENTES_VENCE)
+    return JsonResponse(contar_oyentes(oyentes))

@@ -44,7 +44,8 @@
         <div class="titulo">
             <h1>Cóclea.cl</h1> 
             <img src="{% static 'img/logo.png' %}" alt="logo" class="logo">
-        </div>  
+        </div>
+        <p id="oyentes" class="oyentes" aria-live="polite"></p>
         <div>
         <button id="cambiar-fondo" class="boton-fondo">Cambiar fondo</button>
         <button id="toggle-skins" class="mostrar-skins">Skins</button>
@@ -209,5 +210,6 @@
     <script src="{% static 'emisoras/js/reproductor.js' %}"></script>
     <script src="{% static 'emisoras/js/mini_player.js' %}"></script>
     <script src="{% static 'emisoras/js/toggle_chat.js' %}"></script>
+    <script src="{% static 'emisoras/js/oyentes.js' %}"></script>
 </body>
 </html>

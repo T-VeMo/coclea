@@ -269,3 +269,14 @@ body {
     background-color: #7a337d6a;
     box-shadow: 0 0 12px #f5d5e0;
 }
+
+/* OYENTES EN VIVO */
+.oyentes {
+    text-align: center;
+    margin: 4px 0 0;
+    color: #f5d5e0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    text-shadow: 0 0 6px #c874b2;
+    min-height: 18px;
+}
