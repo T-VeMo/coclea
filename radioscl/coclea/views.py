@@ -104,7 +104,7 @@ def latido(request):
     else:
         misma_ip = sum(1 for _, ip_v, _ in oyentes.values() if ip_v == ip)
         if clave in oyentes or misma_ip < MAX_POR_IP:
-            oyentes[clave] = (ahora, ip, request.POST.get("sonando") == "1")
+            oyentes[clave] = (ahora, ip, request.POST.get("escuchando") == "1")
 
     cache.set(OYENTES_CLAVE, oyentes, OYENTES_VENCE)
     return JsonResponse(contar_oyentes(oyentes))
